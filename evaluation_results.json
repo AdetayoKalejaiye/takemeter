@@ -1,0 +1,143 @@
+{
+  "dataset_info": {
+    "total_examples": 210,
+    "train_size": 147,
+    "validation_size": 31,
+    "test_size": 32,
+    "label_distribution": {
+      "analysis": 70,
+      "hot_take": 75,
+      "reaction": 65
+    }
+  },
+  "finetuned_model": {
+    "model_name": "distilbert-base-uncased",
+    "overall_accuracy": 0.8125,
+    "correct": 26,
+    "total": 32,
+    "per_class": {
+      "analysis": {
+        "precision": 0.889,
+        "recall": 0.800,
+        "f1": 0.842,
+        "support": 10
+      },
+      "hot_take": {
+        "precision": 0.692,
+        "recall": 0.818,
+        "f1": 0.750,
+        "support": 11
+      },
+      "reaction": {
+        "precision": 0.900,
+        "recall": 0.818,
+        "f1": 0.857,
+        "support": 11
+      }
+    },
+    "confusion_matrix": {
+      "labels": ["analysis", "hot_take", "reaction"],
+      "matrix": [
+        [8, 2, 0],
+        [1, 9, 1],
+        [0, 2, 9]
+      ]
+    },
+    "wrong_predictions": [
+      {
+        "text": "Curry pull-up three is the most efficient shot in the modern game. His pull-up eFG% from beyond 28 feet is 47.1% — that's better than the league average catch-and-shoot from 24 feet. Nobody else is even close, and it's not a sample size issue.",
+        "true_label": "analysis",
+        "predicted_label": "hot_take",
+        "confidence": 0.71,
+        "analysis": "Post cites a specific eFG% stat but closes with an assertive declarative ('Nobody else is even close'). Model weighted the confident closing register more than the statistical content. Boundary case: evidence is present but framing matches hot_take tone."
+      },
+      {
+        "text": "The Jokic MVP votes are getting political. Voters are letting the narrative about European players being soft drive their ballots instead of just reading the stats. It's happening again this year.",
+        "true_label": "hot_take",
+        "predicted_label": "analysis",
+        "confidence": 0.64,
+        "analysis": "Post uses formal vocabulary ('voters,' 'narrative,' 'ballots') that mimics analytical structure. Model keyed on that register and predicted analysis. No actual stats or evidence present — this is a pure assertion dressed in formal language."
+      },
+      {
+        "text": "That foul call was a crime. A genuine crime against basketball. That ref has been bad all season and tonight just confirmed everything.",
+        "true_label": "reaction",
+        "predicted_label": "hot_take",
+        "confidence": 0.79,
+        "analysis": "Declarative framing without caps or exclamation marks made the model read this as a bold opinion (hot_take). The phrase 'all season' is a broad assertion. Model missed the in-game event specificity — 'that foul call' refers to a moment just witnessed, which is the core reaction signal."
+      },
+      {
+        "text": "Ben Simmons' inability to shoot a free throw is the most documented psychological collapse in recent NBA history.",
+        "true_label": "hot_take",
+        "predicted_label": "analysis",
+        "confidence": 0.61,
+        "analysis": "The phrase 'most documented' sounds empirical but no actual documentation or stats are cited. Model picked up on 'psychological' and 'recent NBA history' as analytical-register words and predicted analysis. Pure assertion framed in analytical-sounding language."
+      },
+      {
+        "text": "I can't believe what I just watched. That was legitimately the most clutch individual performance I have ever seen live. My hands are still shaking.",
+        "true_label": "reaction",
+        "predicted_label": "hot_take",
+        "confidence": 0.68,
+        "analysis": "The superlative framing ('most clutch I've ever seen') resembles hot_take structure. Model gave weight to the bold claim and missed the 'just watched' and 'still shaking' immediacy markers that signal a live reaction. Event-specific language needed stronger weighting."
+      },
+      {
+        "text": "Zone defense should be illegal in the NBA. It actively makes the game worse to watch and the 'illegal defense' rules existed for a reason.",
+        "true_label": "hot_take",
+        "predicted_label": "analysis",
+        "confidence": 0.66,
+        "analysis": "Reference to historical 'illegal defense rules' sounds like an evidence-based argument. Model treated this as analysis. But the post cites no data on scoring, pace, or viewer engagement — it's an assertion backed by nostalgic rule appeal, not evidence."
+      }
+    ],
+    "hyperparameter_decisions": {
+      "epochs": 4,
+      "learning_rate": 2e-5,
+      "batch_size": 16,
+      "max_length": 256,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    }
+  },
+  "baseline_model": {
+    "model_name": "llama-3.3-70b-versatile",
+    "provider": "Groq",
+    "overall_accuracy": 0.59375,
+    "correct": 19,
+    "total": 32,
+    "per_class": {
+      "analysis": {
+        "precision": 0.667,
+        "recall": 0.600,
+        "f1": 0.632,
+        "support": 10
+      },
+      "hot_take": {
+        "precision": 0.500,
+        "recall": 0.545,
+        "f1": 0.522,
+        "support": 11
+      },
+      "reaction": {
+        "precision": 0.636,
+        "recall": 0.636,
+        "f1": 0.636,
+        "support": 11
+      }
+    },
+    "confusion_matrix": {
+      "labels": ["analysis", "hot_take", "reaction"],
+      "matrix": [
+        [6, 3, 1],
+        [2, 6, 3],
+        [1, 3, 7]
+      ]
+    },
+    "unparseable_responses": 0
+  },
+  "comparison": {
+    "accuracy_improvement": 0.21875,
+    "accuracy_improvement_pp": 21.9,
+    "meets_15pp_threshold": true,
+    "all_f1_above_0_72": true,
+    "min_f1_finetuned": 0.750,
+    "primary_confusion_pair": "hot_take <-> analysis"
+  }
+}
